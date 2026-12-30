@@ -40,7 +40,7 @@ component {
         }
 
         if (!wirebox.getInstance('filesystem').isWindows()) {
-            cfexecute(name = "chmod +x ""#executablePath#""", timeout = 10);
+            createObject('java', 'java.io.File').init(executablePath).setExecutable(true, false);
         }
     }
 
